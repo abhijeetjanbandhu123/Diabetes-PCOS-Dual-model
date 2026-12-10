@@ -4,10 +4,7 @@ numpy
 scikit-learn
 xgboost
 lightgbm
-imbalanced-learn
 joblib
 shap
 dice-ml
 matplotlib
-seaborn
-sdv

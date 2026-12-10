@@ -23,13 +23,15 @@ CSS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")
 load_css(CSS_PATH)
 
 # 3. Load Models and Data
-MODELS_DIR = r"C:\Users\Asus\OneDrive\Desktop\IEEE_PCOS_Diabetes_Framework\models"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODELS_DIR = os.path.join(BASE_DIR, "models")
+DATA_DIR = os.path.join(BASE_DIR, "data")
 
 @st.cache_resource
 def load_assets():
     model_path = os.path.join(MODELS_DIR, "pcos_hybrid_gwo.pkl")
     diabetes_model_path = os.path.join(MODELS_DIR, "diabetes_hybrid.pkl")
-    train_path = r"C:\Users\Asus\OneDrive\Desktop\IEEE_PCOS_Diabetes_Framework\data\pcos_train_augmented.csv"
+    train_path = os.path.join(DATA_DIR, "pcos_train_augmented.csv")
     
     model = joblib.load(model_path)
     
