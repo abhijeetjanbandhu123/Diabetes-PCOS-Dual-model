@@ -1,6 +1,6 @@
 # Dual-Modality Clinical Decision Support System for PCOS and Type-2 Diabetes Risk Prediction
 
-An end-to-end **Predictive and Prescriptive Clinical Decision Support System (CDSS)** combining **Grey Wolf Optimizer (GWO)** hyperparameter tuning, **Triple Stacking Ensembles** (XGBoost, Random Forest, LightGBM with Logistic Regression meta-classifier), **SMOTE/CTGAN** imbalance handling, **SHAP** local explainability, **DiCE** counterfactual prescriptions, and international clinical guideline checks (Rotterdam Criteria & ADA Glycemic Rules), deployed via **Streamlit**.
+An end-to-end **Predictive and Prescriptive Clinical Decision Support System (CDSS)** combining **Grey Wolf Optimizer (GWO)** hyperparameter tuning, **Triple Stacking Ensembles** (XGBoost, Random Forest, LightGBM with Logistic Regression meta-classifier), **SMOTE** imbalance handling, **SHAP** local explainability, **DiCE** counterfactual prescriptions, and international clinical guideline checks (Rotterdam Criteria & ADA Glycemic Rules), deployed via **Streamlit**.
 
 ## Key Features
 - **Dual-Modality Predictive Engines:**
