@@ -4,10 +4,14 @@ import numpy as np
 import xgboost as xgb
 import joblib
 import shap
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import dice_ml
 import os
 import re
+import io
+import base64
 
 # 1. Page Configuration (Must be first)
 st.set_page_config(page_title="PCOS Clinical Decision Support", page_icon="📄", layout="wide", initial_sidebar_state="expanded")
@@ -403,16 +407,39 @@ if run_analysis:
                 st.markdown('<div class="clinical-card">', unsafe_allow_html=True)
                 st.markdown("### AI Explainability (SHAP)")
                 st.caption("Visualizing the top clinical features contributing to this patient's prediction.")
-                explainer = shap.TreeExplainer(model.named_estimators_['xgb'])
-                shap_values = explainer.shap_values(input_df)
-                
-                plt.style.use('default')
-                fig, ax = plt.subplots(figsize=(6, 4))
-                fig.patch.set_facecolor('#ffffff')
-                ax.set_facecolor('#ffffff')
-                plt.rcParams['font.family'] = 'serif'
-                shap.decision_plot(explainer.expected_value, shap_values, input_df.iloc[0], feature_names=list(input_df.columns), show=False)
-                st.pyplot(fig)
+                try:
+                    explainer = shap.TreeExplainer(model.named_estimators_['xgb'])
+                    shap_values = explainer.shap_values(input_df)
+                    if isinstance(shap_values, list):
+                        shap_vals_plot = shap_values[1]
+                        base_val = explainer.expected_value[1] if isinstance(explainer.expected_value, (list, np.ndarray)) else explainer.expected_value
+                    else:
+                        shap_vals_plot = shap_values
+                        base_val = explainer.expected_value[0] if isinstance(explainer.expected_value, np.ndarray) and explainer.expected_value.ndim > 0 else explainer.expected_value
+
+                    plt.close('all')
+                    plt.style.use('default')
+                    plt.rcParams['font.family'] = 'serif'
+                    fig, ax = plt.subplots(figsize=(6, 4.5))
+                    fig.patch.set_facecolor('#ffffff')
+                    ax.set_facecolor('#ffffff')
+                    shap.decision_plot(
+                        base_val,
+                        shap_vals_plot,
+                        input_df.iloc[0],
+                        feature_names=list(input_df.columns),
+                        show=False
+                    )
+                    buf = io.BytesIO()
+                    plt.gcf().savefig(buf, format="png", dpi=180, bbox_inches="tight", facecolor="#ffffff")
+                    plt.close('all')
+                    img_b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
+                    st.markdown(
+                        f'<img src="data:image/png;base64,{img_b64}" style="width: 100%; height: auto; display: block;" alt="SHAP Explainability Plot" />',
+                        unsafe_allow_html=True
+                    )
+                except Exception as shap_err:
+                    st.warning(f"SHAP visualization unavailable: {shap_err}")
                 st.markdown('</div>', unsafe_allow_html=True)
             elif run_diabetes and not run_pcos:
                 st.markdown('<div class="clinical-card">', unsafe_allow_html=True)
