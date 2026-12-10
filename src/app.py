@@ -108,10 +108,10 @@ if analysis_mode != "-- Select Goal --":
     # 3. Always show general vitals
     with st.sidebar.expander("Patient Demographics", expanded=True):
         patient_gender = st.selectbox("Biological Sex", ["Female", "Male"], index=0)
-        user_inputs['_Age_yrs_'] = st.number_input("Age (yrs)", min_value=15, max_value=50, value=28)
-        user_inputs['Weight_Kg_'] = st.number_input("Weight (Kg)", min_value=30.0, max_value=150.0, value=65.0)
-        user_inputs['BMI'] = st.number_input("BMI (kg/m²)", min_value=15.0, max_value=45.0, value=22.5)
-        user_inputs['Marraige_Status_Yrs_'] = st.number_input("Years Married", min_value=0.0, max_value=30.0, value=5.0)
+        user_inputs['_Age_yrs_'] = st.number_input("Age (yrs)", min_value=1, max_value=120, value=28)
+        user_inputs['Weight_Kg_'] = st.number_input("Weight (Kg)", min_value=1.0, max_value=500.0, value=65.0)
+        user_inputs['BMI'] = st.number_input("BMI (kg/m²)", min_value=1.0, max_value=150.0, value=22.5)
+        user_inputs['Marraige_Status_Yrs_'] = st.number_input("Years Married", min_value=0.0, max_value=100.0, value=5.0)
     
     # 4. Show Diabetes Fields if requested
     if analysis_mode in ["Diabetes Only", "Dual-Modality (Both)"]:
@@ -120,37 +120,37 @@ if analysis_mode != "-- Select Goal --":
             user_inputs['smoking_history'] = 1.0 if st.selectbox("Smoking History", ["No", "Yes"], index=0) == "Yes" else 0.0
             user_inputs['heart_disease'] = 1.0 if st.selectbox("History of Heart Disease", ["No", "Yes"], index=0) == "Yes" else 0.0
             st.markdown("**Gold Standard Metrics (Optional)**")
-            user_inputs['HbA1c'] = st.number_input("HbA1c (%)", min_value=0.0, max_value=15.0, value=0.0, step=0.1)
-            user_inputs['FPG'] = st.number_input("Fasting Plasma Glucose (mg/dl)", min_value=0.0, max_value=350.0, value=0.0)
+            user_inputs['HbA1c'] = st.number_input("HbA1c (%)", min_value=0.0, max_value=30.0, value=0.0, step=0.1)
+            user_inputs['FPG'] = st.number_input("Fasting Plasma Glucose (mg/dl)", min_value=0.0, max_value=1000.0, value=0.0)
             st.markdown("**Standard Metrics**")
-            user_inputs['RBS_mg_dl_'] = st.number_input("Random Blood Sugar (mg/dl)", min_value=70.0, max_value=350.0, value=92.0)
-            user_inputs['BP__Systolic_mmHg_'] = st.number_input("BP Systolic (mmHg)", min_value=90.0, max_value=180.0, value=120.0)
-            user_inputs['BP__Diastolic_mmHg_'] = st.number_input("BP Diastolic (mmHg)", min_value=60.0, max_value=120.0, value=80.0)
-            user_inputs['Waist_inch_'] = st.slider("Waist Circumference (inch)", 20.0, 60.0, 32.0)
-            user_inputs['Hip_inch_'] = st.slider("Hip Circumference (inch)", 25.0, 60.0, 38.0)
+            user_inputs['RBS_mg_dl_'] = st.number_input("Random Blood Sugar (mg/dl)", min_value=0.0, max_value=1000.0, value=92.0)
+            user_inputs['BP__Systolic_mmHg_'] = st.number_input("BP Systolic (mmHg)", min_value=30.0, max_value=350.0, value=120.0)
+            user_inputs['BP__Diastolic_mmHg_'] = st.number_input("BP Diastolic (mmHg)", min_value=20.0, max_value=250.0, value=80.0)
+            user_inputs['Waist_inch_'] = st.number_input("Waist Circumference (inch)", min_value=10.0, max_value=150.0, value=32.0)
+            user_inputs['Hip_inch_'] = st.number_input("Hip Circumference (inch)", min_value=10.0, max_value=150.0, value=38.0)
     
     # 5. Show PCOS Fields if requested
     if analysis_mode in ["PCOS Only", "Dual-Modality (Both)"]:
         # The AI model REQUIRES blood sugar to predict PCOS properly, so we must ask it even if they only want PCOS
         if analysis_mode == "PCOS Only":
             with st.sidebar.expander("Metabolic Correlates (Required by AI)", expanded=True):
-                user_inputs['RBS_mg_dl_'] = st.number_input("Random Blood Sugar (mg/dl)", min_value=70.0, max_value=350.0, value=92.0)
-                user_inputs['Waist_inch_'] = st.slider("Waist Circumference (inch)", 20.0, 60.0, 32.0)
-                user_inputs['Hip_inch_'] = st.slider("Hip Circumference (inch)", 25.0, 60.0, 38.0)
+                user_inputs['RBS_mg_dl_'] = st.number_input("Random Blood Sugar (mg/dl)", min_value=0.0, max_value=1000.0, value=92.0)
+                user_inputs['Waist_inch_'] = st.number_input("Waist Circumference (inch)", min_value=10.0, max_value=150.0, value=32.0)
+                user_inputs['Hip_inch_'] = st.number_input("Hip Circumference (inch)", min_value=10.0, max_value=150.0, value=38.0)
                 
         with st.sidebar.expander("Gynecological Hormones", expanded=(analysis_mode == "PCOS Only")):
-            user_inputs['FSH_mIU_mL_'] = st.number_input("FSH (mIU/mL)", min_value=0.0, max_value=20.0, value=5.5)
-            user_inputs['LH_mIU_mL_'] = st.number_input("LH (mIU/mL)", min_value=0.0, max_value=20.0, value=3.5)
-            user_inputs['AMH_ng_mL_'] = st.number_input("AMH (ng/mL)", min_value=0.0, max_value=20.0, value=4.0)
+            user_inputs['FSH_mIU_mL_'] = st.number_input("FSH (mIU/mL)", min_value=0.0, max_value=500.0, value=5.5)
+            user_inputs['LH_mIU_mL_'] = st.number_input("LH (mIU/mL)", min_value=0.0, max_value=500.0, value=3.5)
+            user_inputs['AMH_ng_mL_'] = st.number_input("AMH (ng/mL)", min_value=0.0, max_value=100.0, value=4.0)
     
         with st.sidebar.expander("Ultrasound Findings", expanded=False):
-            user_inputs['Follicle_No_L_'] = st.slider("Follicle No. (Left Ovary)", 0, 30, 10)
-            user_inputs['Follicle_No_R_'] = st.slider("Follicle No. (Right Ovary)", 0, 30, 10)
-            user_inputs['Endometrium_mm_'] = st.number_input("Endometrium Thickness (mm)", min_value=2.0, max_value=20.0, value=8.0)
+            user_inputs['Follicle_No_L_'] = st.number_input("Follicle No. (Left Ovary)", min_value=0, max_value=200, value=10)
+            user_inputs['Follicle_No_R_'] = st.number_input("Follicle No. (Right Ovary)", min_value=0, max_value=200, value=10)
+            user_inputs['Endometrium_mm_'] = st.number_input("Endometrium Thickness (mm)", min_value=0.0, max_value=100.0, value=8.0)
     
         with st.sidebar.expander("Clinical Symptoms", expanded=False):
             user_inputs['Cycle_R_I_'] = 2.0 if st.selectbox("Menstrual Cycle", ["Regular", "Irregular"], index=0) == "Regular" else 4.0
-            user_inputs['Cycle_length_days_'] = st.number_input("Cycle Length (days)", min_value=2, max_value=15, value=5)
+            user_inputs['Cycle_length_days_'] = st.number_input("Cycle Length (days)", min_value=1, max_value=365, value=5)
             user_inputs['Weight_gain_Y_N_'] = 1.0 if st.selectbox("Unexpected Weight Gain", ["No", "Yes"], index=0) == "Yes" else 0.0
             user_inputs['hair_growth_Y_N_'] = 1.0 if st.selectbox("Excessive Hair Growth", ["No", "Yes"], index=0) == "Yes" else 0.0
             user_inputs['Pimples_Y_N_'] = 1.0 if st.selectbox("Severe Acne", ["No", "Yes"], index=0) == "Yes" else 0.0
@@ -264,11 +264,21 @@ if run_analysis:
         diab_bmi = float(user_inputs['BMI'])
         
         diab_hba1c = float(user_inputs.get('HbA1c', 0.0))
-        hba1c_for_model = diab_hba1c if diab_hba1c > 0.0 else 5.0
-        
         diab_fpg = float(user_inputs.get('FPG', 0.0))
-        diab_rbs = float(user_inputs.get('RBS_mg_dl_', 90.0))
-        diab_glucose = diab_fpg if diab_fpg > 0 else diab_rbs
+        diab_rbs = float(user_inputs.get('RBS_mg_dl_', 92.0))
+        
+        # Model was trained on Random Blood Sugar (RBS) scale for blood_glucose_level
+        fpg_as_rbs = (diab_fpg * (200.0 / 126.0) if diab_fpg >= 100.0 else diab_fpg * 1.1) if diab_fpg > 0.0 else 0.0
+        diab_glucose = max(diab_rbs, fpg_as_rbs)
+        
+        if diab_hba1c > 0.0:
+            hba1c_for_model = diab_hba1c
+        elif diab_fpg >= 126.0 or diab_rbs >= 200.0:
+            hba1c_for_model = 6.8
+        elif diab_fpg >= 100.0 or diab_rbs >= 140.0:
+            hba1c_for_model = 6.0
+        else:
+            hba1c_for_model = 5.0
         
         diab_df = pd.DataFrame([{
             'gender': diab_gender, 'age': diab_age, 'hypertension': diab_hypertension,
@@ -283,7 +293,7 @@ if run_analysis:
             
         diab_ml_high_risk = (diab_prob >= 0.5)
         diab_ml_label = "HIGH ML RISK" if diab_ml_high_risk else "LOW ML RISK"
-        diab_ml_severity = "warning" if diab_ml_high_risk else "success"
+        diab_ml_severity = "severe" if diab_prob >= 0.75 else ("warning" if diab_ml_high_risk else "success")
         
         # Clinical Rule Determination (Priority: HbA1c > FPG > RBS)
         if diab_hba1c >= 6.5:
@@ -391,7 +401,7 @@ if run_analysis:
                 if diabetes_model is not None:
                     st.markdown("#### 🤖 Predictive AI Assessment")
                     if diab_ml_high_risk:
-                        st.markdown(f'<div class="alert-warning" style="margin-bottom: 10px;"><strong>HIGH ML RISK:</strong> Model indicates a {diab_prob*100:.1f}% future probability of Diabetes based on hidden metabolic patterns.</div>', unsafe_allow_html=True)
+                        st.markdown(f'<div class="alert-{diab_ml_severity}" style="margin-bottom: 10px;"><strong>HIGH ML RISK:</strong> Model indicates a {diab_prob*100:.1f}% future probability of Diabetes based on hidden metabolic patterns.</div>', unsafe_allow_html=True)
                     else:
                         st.markdown(f'<div class="alert-success" style="margin-bottom: 10px;"><strong>LOW ML RISK:</strong> Model indicates a {diab_prob*100:.1f}% predictive probability of Diabetes.</div>', unsafe_allow_html=True)
                     st.progress(float(diab_prob))
@@ -468,12 +478,15 @@ if run_analysis:
             with c_left:
                 st.markdown("#### 🧬 Secondary Diabetes Risk Advisory (from Gynecological Profile)")
                 if pcos_overall_flag:
-                    st.markdown(f'<div class="alert-warning"><strong>LONG-TERM METABOLIC SURVEILLANCE ADVISED:</strong> Patient exhibits clinical PCOS features ({pcos_clinical_title}). Women with PCOS have up to a <strong>4.0x (400%)</strong> elevated relative risk of progressing to pre-diabetes or Type-2 Diabetes due to chronic subclinical insulin resistance.</div>', unsafe_allow_html=True)
+                    if has_diabetes_risk:
+                        st.markdown(f'<div class="alert-severe"><strong>ACTIVE METABOLIC COMORBIDITY DETECTED:</strong> Patient exhibits both clinical PCOS ({pcos_clinical_title}) and metabolic risk ({diab_clinical_title}). Active PCOS compounds peripheral insulin resistance and accelerates progression toward overt Type-2 Diabetes.</div>', unsafe_allow_html=True)
+                    else:
+                        st.markdown(f'<div class="alert-warning"><strong>LONG-TERM METABOLIC SURVEILLANCE ADVISED:</strong> Patient exhibits clinical PCOS features ({pcos_clinical_title}). Women with PCOS have up to a <strong>4.0x (400%)</strong> elevated relative risk of progressing to pre-diabetes or Type-2 Diabetes due to chronic subclinical insulin resistance.</div>', unsafe_allow_html=True)
                     st.markdown(f"""
                     <ul>
-                        <li><strong>Current Diabetes ML Prediction:</strong> {diab_prob*100:.1f}% (Low ML Risk today based on current demographic features).</li>
+                        <li><strong>Current Diabetes ML Prediction:</strong> {diab_prob*100:.1f}% ({diab_ml_label}).</li>
                         <li><strong>Clinical Biomarker Check:</strong> {diab_clinical_title} — {diab_clinical_source}</li>
-                        <li><strong>Clinical Advisory:</strong> Even with low baseline ML risk, post-receptor insulin signaling defects associated with PCOS place long-term metabolic strain on pancreatic beta-cells. Periodic HbA1c screening is clinically recommended.</li>
+                        <li><strong>Clinical Advisory:</strong> Post-receptor insulin signaling defects associated with PCOS place sustained metabolic strain on pancreatic beta-cells. Regular glycemic monitoring and insulin-sensitizing lifestyle care are clinically recommended.</li>
                     </ul>
                     """, unsafe_allow_html=True)
                 else:
@@ -550,18 +563,27 @@ if run_analysis:
             # --- CARD 1: PCOS -> DIABETES RISK ---
             st.markdown("#### 🧬 Secondary Diabetes Risk Advisory (from Gynecological Profile)")
             if pcos_overall_flag:
-                st.markdown(f"""
-                <div class="alert-warning">
-                    <strong>LONG-TERM METABOLIC SURVEILLANCE RECOMMENDED:</strong> Patient exhibits clinical PCOS characteristics ({pcos_clinical_title}).<br><br>
-                    <strong>Clinical Significance:</strong><br>
-                    Even with a current low baseline diabetes ML prediction ({diab_prob*100:.1f}%), women presenting with PCOS or ovulatory/androgenic imbalance exhibit a documented <strong>4.0x (400%)</strong> elevated lifetime relative risk of developing impaired glucose tolerance or Type-2 Diabetes due to chronic post-receptor insulin resistance.
-                </div>
-                """, unsafe_allow_html=True)
+                if has_diabetes_risk:
+                    st.markdown(f"""
+                    <div class="alert-severe">
+                        <strong>ACTIVE METABOLIC-GYNECOLOGICAL COMORBIDITY LOOP:</strong> Patient exhibits both clinical PCOS ({pcos_clinical_title}) and elevated metabolic risk (Diabetes ML Risk: <strong>{diab_prob*100:.1f}%</strong>, Clinical Status: <strong>{diab_clinical_status}</strong>).<br><br>
+                        <strong>Clinical Significance:</strong><br>
+                        Active PCOS drives persistent post-receptor insulin resistance, worsening existing glycemic dysregulation and increasing the risk of rapid progression to full Type-2 Diabetes.
+                    </div>
+                    """, unsafe_allow_html=True)
+                else:
+                    st.markdown(f"""
+                    <div class="alert-warning">
+                        <strong>LONG-TERM METABOLIC SURVEILLANCE RECOMMENDED:</strong> Patient exhibits clinical PCOS characteristics ({pcos_clinical_title}).<br><br>
+                        <strong>Clinical Significance:</strong><br>
+                        Even with a current low baseline diabetes ML prediction ({diab_prob*100:.1f}%), women presenting with PCOS or ovulatory/androgenic imbalance exhibit a documented <strong>4.0x (400%)</strong> elevated lifetime relative risk of developing impaired glucose tolerance or Type-2 Diabetes due to chronic post-receptor insulin resistance.
+                    </div>
+                    """, unsafe_allow_html=True)
                 st.markdown(f"""
                 **Targeted Preventative Lifestyle Measures:**
                 * **Visceral Adiposity Control:** Maintain BMI `< 24.9` kg/m² to prevent hepatic and peripheral insulin resistance.
                 * **Muscle GLUT4 Activation:** Perform 150 minutes/week of moderate aerobic and resistance exercise to stimulate non-insulin-mediated glucose disposal.
-                * **Metabolic Monitoring:** Annual monitoring of fasting glucose and HbA1c to detect early glycemic transition.
+                * **Metabolic Monitoring:** Periodic monitoring of fasting glucose and HbA1c to detect early glycemic transition.
                 """)
             else:
                 st.markdown(f'<div class="alert-success"><strong>NO GYNECOLOGICAL AMPLIFICATION:</strong> PCOS diagnostic criteria are not met. No gynecological risk amplification towards diabetes.</div>', unsafe_allow_html=True)
