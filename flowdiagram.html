@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Architecture Flow Diagram</title>
+    <!-- Import Mermaid.js -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        // Initialize Mermaid with a specific theme
+        mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: {
+            primaryColor: '#1E293B',
+            primaryTextColor: '#fff',
+            primaryBorderColor: '#38BDF8',
+            lineColor: '#333',
+            secondaryColor: '#0F172A',
+            tertiaryColor: '#312E81'
+        }});
+    </script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            padding: 40px;
+            text-align: center;
+        }
+        .mermaid {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: inline-block;
+            margin-top: 20px;
+        }
+        h2 {
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+    <h2>Dual-Modality System Architecture</h2>
+    <p>You can right-click the flowchart below to save it or take a screenshot for your presentation.</p>
+    
+    <!-- Mermaid Diagram -->
+    <div class="mermaid">
+    graph TD
+        %% Styling
+        classDef ui fill:#1E293B,stroke:#38BDF8,stroke-width:2px,color:#fff
+        classDef data fill:#0F172A,stroke:#10B981,stroke-width:2px,color:#fff
+        classDef model fill:#312E81,stroke:#818CF8,stroke-width:2px,color:#fff
+        classDef explain fill:#701A75,stroke:#F472B6,stroke-width:2px,color:#fff
+        classDef output fill:#064E3B,stroke:#34D399,stroke-width:2px,color:#fff
+
+        %% Input Layer
+        UI["Clinical Input Dashboard (Streamlit)"]:::ui
+        DataRouter{"Dual-Modality Data Router"}:::ui
+        
+        UI -->|Patient Inputs 38 Features| DataRouter
+
+        %% PCOS Pipeline
+        subgraph PCOS [Gynecological Engine]
+            PCOS_Data["PCOS Dataset (541 patients)"]:::data
+            Augment["CTGAN & SMOTE (Augmentation)"]:::data
+            GWO["Grey Wolf Optimizer (Tuning)"]:::model
+            XGB_PCOS["XGBoost Classifier (PCOS)"]:::model
+            
+            PCOS_Data --> Augment
+            Augment -->|Balanced 582 Records| GWO
+            GWO -->|Optimal Hyperparameters| XGB_PCOS
+        end
+
+        %% Diabetes Pipeline
+        subgraph Diabetes [Metabolic Engine]
+            Diab_Data["Diabetes Dataset (100k patients)"]:::data
+            XGB_Diab["XGBoost Classifier (Diabetes)"]:::model
+            RuleBase["Clinical Rule-Base (HbA1c & FPG)"]:::model
+            
+            Diab_Data -->|80k Train / 20k Test| XGB_Diab
+        end
+
+        %% Routing
+        DataRouter -->|30 Hormonal Features| XGB_PCOS
+        DataRouter -->|8 Metabolic Features| XGB_Diab
+        DataRouter -->|Gold Standard Inputs| RuleBase
+
+        %% Explainable AI Layer
+        SHAP["SHAP Layer (Biological Feature Importance)"]:::explain
+        DiCE["DiCE Layer (Counterfactual Prescriptions)"]:::explain
+        
+        XGB_PCOS --> SHAP
+        XGB_PCOS --> DiCE
+        XGB_Diab --> DiCE
+
+        %% Outputs
+        Res_PCOS["Diagnosis 1: PCOS Probability (91.74%)"]:::output
+        Res_Diab["Diagnosis 2: Diabetes ML Probability (94.64%)"]:::output
+        Res_Rule["Diagnosis 3: Diabetes Gold Standard State"]:::output
+        Prescription["Custom Medical Intervention Plan"]:::output
+        
+        SHAP --> Res_PCOS
+        DiCE --> Prescription
+        XGB_Diab --> Res_Diab
+        RuleBase --> Res_Rule
+    </div>
+</body>
+</html>

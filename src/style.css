@@ -1,0 +1,404 @@
+/* Import Academic Serif Typography */
+    @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+        --ink: #1a1a1a;
+        --ink-muted: #55524d;
+        --ink-faint: #8a877f;
+        --parchment: #faf8f4;
+        --paper: #ffffff;
+        --rule: #c9c2b3;
+        --rule-light: #e4dfd3;
+        --maroon: #6e1423;
+        --maroon-light: #8c2233;
+        --navy-ink: #1c2d4a;
+        --accent-gold: #9c7a29;
+        --danger-ink: #7a1e1e;
+        --danger-bg: #faf0ee;
+        --warning-ink: #7a5a15;
+        --warning-bg: #faf4e6;
+        --success-ink: #24512f;
+        --success-bg: #f0f5ee;
+    }
+
+    html, body, [class*="css"] {
+        font-family: 'Source Serif 4', Georgia, serif;
+    }
+
+    /* Restore Streamlit's icon font — the rule above is broad enough to
+       catch icon-ligature elements (expander chevrons, etc.), which then
+       render as raw text like "keyboard_arrow_right" instead of a glyph.
+       This puts the correct icon font back on anything icon-shaped. */
+    [data-testid*="Icon"],
+    [data-testid="stExpanderToggleIcon"],
+    [class*="material-icons"],
+    [class*="material-symbols"],
+    span[class*="eyeqlwm"],
+    [data-testid="stIconMaterial"] {
+        font-family: 'Material Symbols Rounded', 'Material Symbols Outlined', 'Material Icons', sans-serif !important;
+    }
+
+    /* Main Background - warm parchment, like a printed page */
+    .stApp {
+        background: var(--parchment);
+        color: var(--ink);
+    }
+
+    h1, h2, h3, h4 {
+        font-family: 'Source Serif 4', Georgia, serif !important;
+    }
+
+    /* Sidebar - like a manuscript margin */
+    [data-testid="stSidebar"] {
+        background-color: var(--paper);
+        border-right: 1px solid var(--rule);
+    }
+    [data-testid="stSidebar"] * {
+        color: var(--ink);
+        font-family: 'Source Sans 3', sans-serif;
+    }
+    [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 {
+        color: var(--navy-ink) !important;
+        font-weight: 700;
+        font-family: 'Source Serif 4', serif !important;
+    }
+    [data-testid="stSidebar"] hr {
+        border-top: 1px solid var(--rule);
+    }
+
+    /* Hero Header - title block, like the front matter of a paper */
+    .hero-header {
+        background: var(--paper);
+        padding: 30px 40px 26px 40px;
+        border-top: 3px solid var(--ink);
+        border-bottom: 1px solid var(--rule);
+        color: var(--ink);
+        margin-bottom: 8px;
+        text-align: center;
+    }
+    .hero-header .kicker {
+        font-family: 'Source Sans 3', sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--maroon);
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+    .hero-header h1 {
+        color: var(--ink) !important;
+        margin: 0;
+        font-weight: 700;
+        font-size: 2.1rem;
+        letter-spacing: -0.2px;
+        line-height: 1.25;
+    }
+    .hero-header p {
+        margin: 12px 0 0 0;
+        font-size: 1rem;
+        color: var(--ink-muted);
+        font-style: italic;
+    }
+    .hero-subrule {
+        border: none;
+        border-top: 1px solid var(--rule);
+        margin: 0 0 28px 0;
+    }
+
+    /* Section Cards - flat manuscript panels with a formal rule, no shadows */
+    .clinical-card {
+        background: var(--paper);
+        border: 1px solid var(--rule-light);
+        border-top: 3px solid var(--navy-ink);
+        box-shadow: none;
+        padding: 26px 30px;
+        border-radius: 2px;
+        margin-bottom: 24px;
+    }
+
+    .clinical-card h3 {
+        color: var(--navy-ink) !important;
+        border-bottom: 1px solid var(--rule-light);
+        padding-bottom: 10px;
+        margin-top: 0;
+        font-weight: 700;
+        font-size: 1.15rem;
+        font-family: 'Source Serif 4', serif !important;
+    }
+
+    /* Run Button - formal, minimal, no gradients */
+    .stButton>button {
+        background: var(--ink) !important;
+        color: var(--parchment) !important;
+        border-radius: 2px;
+        font-weight: 600;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        transition: background 0.2s ease;
+        border: none !important;
+        width: 100%;
+        padding: 12px;
+        box-shadow: none;
+        font-family: 'Source Sans 3', sans-serif;
+    }
+    /* Streamlit renders the button label inside a nested <p>/<span> whose
+       own color rule otherwise wins over .stButton>button, which is what
+       made the label invisible (dark text on the dark button). */
+    .stButton>button *, .stButton>button p, .stButton>button span, .stButton>button div {
+        color: var(--parchment) !important;
+    }
+    .stButton>button:hover {
+        background: var(--maroon) !important;
+        color: white !important;
+    }
+    .stButton>button:hover * {
+        color: white !important;
+    }
+
+    /* Custom Alerts - like formal notice boxes / margin notes */
+    .alert-severe, .alert-warning, .alert-success {
+        border-radius: 2px;
+        padding: 16px 20px;
+        font-family: 'Source Sans 3', sans-serif;
+        border: 1px solid;
+    }
+    .alert-severe {
+        background: var(--danger-bg);
+        border-left: 4px solid var(--maroon);
+        border-color: var(--rule-light);
+        border-left-color: var(--maroon);
+        color: var(--danger-ink);
+    }
+    .alert-warning {
+        background: var(--warning-bg);
+        border-left: 4px solid var(--accent-gold);
+        border-color: var(--rule-light);
+        border-left-color: var(--accent-gold);
+        color: var(--warning-ink);
+    }
+    .alert-success {
+        background: var(--success-bg);
+        border-left: 4px solid var(--success-ink);
+        border-color: var(--rule-light);
+        border-left-color: var(--success-ink);
+        color: var(--success-ink);
+    }
+    .alert-severe strong, .alert-warning strong, .alert-success strong {
+        color: inherit;
+        font-family: 'Source Sans 3', sans-serif;
+    }
+
+    /* Metrics - like a data table in a results section */
+    [data-testid="stMetricValue"] {
+        font-weight: 700 !important;
+        color: var(--navy-ink);
+        font-family: 'JetBrains Mono', monospace !important;
+        font-size: 1.4rem !important;
+    }
+    [data-testid="stMetricLabel"] {
+        color: var(--ink-muted);
+        font-weight: 600;
+        font-family: 'Source Sans 3', sans-serif !important;
+        text-transform: uppercase;
+        font-size: 0.72rem !important;
+        letter-spacing: 0.8px;
+    }
+    [data-testid="stMetric"] {
+        background: var(--parchment);
+        border: 1px solid var(--rule-light);
+        border-radius: 2px;
+        padding: 10px 14px;
+    }
+
+    /* Streamlit input labels */
+    .stNumberInput label, .stSelectbox label, .stSlider label, .stRadio label {
+        color: var(--ink) !important;
+        font-weight: 500;
+        font-family: 'Source Sans 3', sans-serif !important;
+    }
+
+    /* Tabs - formal underline, like journal section headers */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 6px;
+        border-bottom: 2px solid var(--ink);
+    }
+    .stTabs [data-baseweb="tab"] {
+        background-color: transparent;
+        color: var(--ink-faint);
+        font-weight: 600;
+        padding: 10px 20px;
+        font-family: 'Source Sans 3', sans-serif;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.6px;
+    }
+    .stTabs [aria-selected="true"] {
+        color: var(--ink) !important;
+        background-color: var(--paper) !important;
+        border: 1px solid var(--ink) !important;
+        border-bottom: 2px solid var(--paper) !important;
+        margin-bottom: -2px;
+    }
+
+    /* Expander headers - like footnote / appendix panels */
+    [data-testid="stExpander"] {
+        border: 1px solid var(--rule);
+        border-radius: 2px;
+        background: var(--paper);
+    }
+    [data-testid="stExpander"] summary {
+        font-family: 'Source Sans 3', sans-serif;
+        font-weight: 600;
+    }
+
+    /* Code inline (clinical target values) - monospace, like a data citation */
+    /* ===== Force light academic styling on all input widgets =====
+       Fixes dark-mode bleed-through from BaseWeb components (selectbox,
+       number input, sliders, expander headers) that ignore the theme
+       above unless targeted directly and with !important. */
+
+    /* Selectbox / dropdown closed state */
+    [data-baseweb="select"] > div {
+        background-color: var(--paper) !important;
+        border: 1px solid var(--rule) !important;
+        color: var(--ink) !important;
+    }
+    [data-baseweb="select"] * {
+        color: var(--ink) !important;
+    }
+    /* Selectbox open dropdown menu / popover list */
+    [data-baseweb="popover"] [data-baseweb="menu"],
+    [data-baseweb="menu"] {
+        background-color: var(--paper) !important;
+    }
+    [data-baseweb="menu"] li, [data-baseweb="menu"] li * {
+        background-color: var(--paper) !important;
+        color: var(--ink) !important;
+    }
+    [data-baseweb="menu"] li:hover {
+        background-color: var(--rule-light) !important;
+    }
+
+    /* Override Streamlit's own theme CSS variables at the root — BaseWeb
+       components reference these internally, so if the user's OS/browser
+       is in dark mode, Streamlit's auto dark theme wins over element-level
+       overrides unless these variables are also forced. */
+    :root, .stApp, [data-testid="stAppViewContainer"] {
+        --background-color: #faf8f4 !important;
+        --secondary-background-color: #ffffff !important;
+        --text-color: #1a1a1a !important;
+    }
+
+    /* Number input box — override every nesting level Streamlit wraps it in */
+    .stNumberInput, .stNumberInput > div, .stNumberInput > div > div,
+    [data-testid="stNumberInputContainer"],
+    .stTextInput, .stTextInput > div, .stTextInput > div > div,
+    .stNumberInput [data-baseweb="input"],
+    .stTextInput [data-baseweb="input"],
+    [data-baseweb="base-input"] {
+        background-color: var(--paper) !important;
+        border-color: var(--rule) !important;
+    }
+    .stNumberInput input, .stTextInput input {
+        background-color: var(--paper) !important;
+        color: var(--ink) !important;
+        -webkit-text-fill-color: var(--ink) !important;
+    }
+    /* Number input +/- stepper buttons */
+    .stNumberInput button {
+        background-color: var(--parchment) !important;
+        border: 1px solid var(--rule) !important;
+        color: var(--ink) !important;
+    }
+    .stNumberInput button svg {
+        fill: var(--ink) !important;
+    }
+
+    /* Slider track, rail, thumb, and value bubble */
+    /* Streamlit's slider fill/thumb color is driven by --primary-color
+       internally (BaseWeb reads it), so overriding the variable itself
+       is far more reliable than trying to target the exact nested div
+       Streamlit renders the filled track with. */
+    :root, .stApp {
+        --primary-color: var(--navy-ink) !important;
+    }
+    [data-testid="stSlider"] [data-baseweb="slider"] {
+        background: transparent !important;
+    }
+    [data-testid="stSlider"] [data-baseweb="slider"] > div:first-child {
+        background-color: var(--rule-light) !important;
+    }
+    [data-testid="stSlider"] [role="slider"] {
+        background-color: var(--navy-ink) !important;
+        border-color: var(--navy-ink) !important;
+    }
+    [data-testid="stSlider"] [data-testid="stTickBarMin"],
+    [data-testid="stSlider"] [data-testid="stTickBarMax"] {
+        color: var(--ink-muted) !important;
+        background: transparent !important;
+    }
+    /* Value bubble that follows the thumb while dragging - needs strong
+       contrast since it can sit directly over the max-value tick label */
+    [data-testid="stThumbValue"] {
+        color: var(--parchment) !important;
+        background-color: var(--navy-ink) !important;
+        font-weight: 600 !important;
+        border-radius: 3px !important;
+        padding: 1px 6px !important;
+    }
+
+    /* Expander header bar (the black bars in the reported bug) */
+    [data-testid="stExpander"] details summary {
+        background-color: var(--paper) !important;
+        color: var(--ink) !important;
+    }
+    [data-testid="stExpander"] details summary span,
+    [data-testid="stExpander"] details summary p {
+        color: var(--ink) !important;
+    }
+    [data-testid="stExpander"] details {
+        background-color: var(--paper) !important;
+    }
+    [data-testid="stExpanderDetails"] {
+        background-color: var(--paper) !important;
+    }
+
+    /* Radio buttons */
+    .stRadio [data-baseweb="radio"] label, .stRadio label span {
+        color: var(--ink) !important;
+    }
+
+    /* Fallback: catch-all for any BaseWeb widget still inheriting dark theme */
+    [data-testid="stSidebar"] input, [data-testid="stSidebar"] select {
+        background-color: var(--paper) !important;
+        color: var(--ink) !important;
+    }
+
+    code {
+        background: #eeece4;
+        color: var(--navy-ink);
+        border-radius: 2px;
+        padding: 1px 6px;
+        font-weight: 600;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.9em;
+    }
+
+    ul li {
+        margin-bottom: 7px;
+        line-height: 1.6;
+        font-family: 'Source Sans 3', sans-serif;
+    }
+
+    /* Footer disclaimer, like a journal footnote */
+    .journal-footer {
+        margin-top: 40px;
+        padding-top: 16px;
+        border-top: 1px solid var(--rule);
+        font-family: 'Source Sans 3', sans-serif;
+        font-size: 0.78rem;
+        color: var(--ink-faint);
+        text-align: center;
+        line-height: 1.6;
+    }
